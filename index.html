@@ -986,7 +986,8 @@
     .unavail .product-thumb img { filter: grayscale(.85); opacity: .55; }
     .btn-cart:disabled, .btn-cart:disabled:hover { background: #f1ebe4; color: var(--muted); cursor: not-allowed; transform: none; border-color: transparent; }
     /* ---- Layout: Home 2 cards (phone 1) | Products 3 cards (phone 2) ---- */
-    #featured-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #featured-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    @media (max-width: 900px) { #featured-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     #all-products-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .card-actions { display: flex; }
     @media (max-width: 900px) { #all-products-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -1002,6 +1003,71 @@
       #all-products-grid .weight-tag, #all-products-grid .stock-badge { font-size: .65rem; }
     }
     .wa-note { margin-top: 10px; text-align: center; font-weight: 800; font-size: .92rem; color: #052e16; background: #bbf7d0; border: 1px solid #22c55e; border-radius: 10px; padding: 8px 10px; box-shadow: 0 0 0 3px rgba(34,197,94,.18); }
+    /* ---- Home slideshow ---- */
+    .contact-grid { grid-template-columns: 1fr; max-width: 640px; }
+    .ss-frame { position: relative; aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden; background: linear-gradient(135deg, #7c2d12, #c2410c); touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+    .ss-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.14); transition: opacity .9s ease, transform 6s ease-out; pointer-events: none; }
+    .ss-frame img.on { opacity: 1; transform: scale(1); }
+    .ss-nav { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; width: 34px; height: 34px; border: none; border-radius: 50%; background: rgba(0,0,0,.35); color: #fff; font-size: 1.2rem; line-height: 1; cursor: pointer; backdrop-filter: blur(4px); transition: background .2s, transform .2s; }
+    .ss-nav:hover { background: rgba(255,106,0,.9); transform: translateY(-50%) scale(1.1); }
+    .ss-prev { left: 8px; } .ss-next { right: 8px; }
+    .ss-cap { min-height: 96px; margin-top: 12px; }
+    .ss-cap h4 { font-size: 1.05rem; color: #fef3c7; margin-bottom: 4px; }
+    .ss-cap p { font-size: .9rem; color: #fff7ed; line-height: 1.5; }
+    .ss-cap.anim h4, .ss-cap.anim p { animation: capIn .55s ease both; }
+    .ss-cap.anim p { animation-delay: .12s; }
+    @keyframes capIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    .ss-dots { display: flex; justify-content: center; gap: 7px; margin-top: 6px; }
+    .ss-dots button { width: 8px; height: 8px; padding: 0; border: none; border-radius: 999px; background: rgba(255,255,255,.4); cursor: pointer; transition: width .3s, background .3s; }
+    .ss-dots button.on { width: 26px; background: #fb923c; }
+    .ss-text { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 22px 28px; background: radial-gradient(circle at 80% 15%, rgba(251,191,36,.35), transparent 55%), linear-gradient(135deg, #7c2d12, #c2410c); opacity: 0; transform: scale(1.05); transition: opacity .9s ease, transform .9s ease; }
+    .ss-text.on { opacity: 1; transform: none; }
+    .ss-text h4 { font-size: 1.6rem; line-height: 1.2; color: #fef3c7; }
+    .ss-text ul { list-style: none; display: grid; gap: 10px; font-size: 1rem; color: #fff7ed; }
+    .ss-text.on li { animation: capIn .5s ease both; animation-delay: calc(.2s + var(--i) * .14s); }
+    /* ---- Slideshow v2: clean photo card, plain arrows, progress dots ---- */
+    .hero-card.ss { background: none; border: none; backdrop-filter: none; padding: 0; }
+    .hero-card.ss:hover { transform: none; background: none; }
+    .ss-frame { border: 3px solid #fff; border-radius: 20px; box-shadow: 0 18px 42px rgba(0,0,0,.38); }
+    .ss-badge { position: absolute; top: 12px; left: 12px; z-index: 2; background: rgba(255,255,255,.93); color: #7c2d12; font-weight: 800; font-size: .72rem; letter-spacing: .3px; padding: 5px 12px; border-radius: 999px; box-shadow: 0 3px 10px rgba(0,0,0,.2); }
+    .ss-nav { width: auto; height: auto; padding: 12px 8px; border-radius: 0; background: none; backdrop-filter: none; color: #fff; opacity: .85; filter: drop-shadow(0 2px 6px rgba(0,0,0,.6)); display: grid; place-items: center; transition: transform .22s ease, opacity .2s ease, color .2s ease; }
+    .ss-nav:hover { background: none; opacity: 1; color: #fdba74; }
+    .ss-prev { left: 4px; } .ss-next { right: 4px; }
+    .ss-prev:hover { transform: translateY(-50%) translateX(-4px) scale(1.15); }
+    .ss-next:hover { transform: translateY(-50%) translateX(4px) scale(1.15); }
+    .ss-cap { min-height: 0; margin-top: 14px; text-align: center; }
+    .ss-cap p { font-size: .95rem; font-weight: 600; color: #fff7ed; }
+    .ss-dots { margin-top: 12px; gap: 8px; }
+    .ss-dots button { position: relative; overflow: hidden; width: 9px; height: 9px; background: rgba(255,255,255,.4); }
+    .ss-dots button.on { width: 36px; background: rgba(255,255,255,.3); }
+    .ss-dots button.on::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(90deg, #fdba74, #fb923c); transform-origin: left; animation: dotfill 4s linear forwards; }
+    @keyframes dotfill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    .ss:hover .ss-dots button.on::after { animation-play-state: paused; }
+    /* ---- Slideshow v3: purane card jaisi size, patli outline, text photo ke andar ---- */
+    .hero-card.ss { position: relative; }
+    .ss-frame { aspect-ratio: 2.2 / 1; border: 1px solid rgba(255,255,255,.22); border-radius: 16px; box-shadow: none; }
+    .hero-card.ss::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 58%; border-radius: 0 0 16px 16px; background: linear-gradient(to top, rgba(0,0,0,.72), transparent); pointer-events: none; z-index: 1; }
+    .ss-cap { position: absolute; left: 14px; right: 14px; bottom: 32px; margin: 0; z-index: 3; pointer-events: none; }
+    .ss-cap p { font-size: .9rem; text-shadow: 0 1px 6px rgba(0,0,0,.6); }
+    .ss-dots { position: absolute; left: 0; right: 0; bottom: 12px; margin: 0; z-index: 3; }
+    @media (max-width: 900px) { .ss-frame { aspect-ratio: 16 / 10; } }
+    /* PC par slideshow card chauda (phone par koi badlav nahi) */
+    @media (min-width: 901px) {
+      .hero { grid-template-columns: 1fr 1.15fr; gap: 34px; }
+      .ss-frame { aspect-ratio: 2 / 1; }
+      .ss-cap p { font-size: 1rem; }
+    }
+    /* ---- Tag above slideshow + all-device polish ---- */
+    .ss-tag { display: inline-block; margin-bottom: 10px; padding: 6px 14px; border-radius: 999px; font-size: .78rem; font-weight: 800; letter-spacing: .3px; color: #fef3c7; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.28); }
+    .hero-card.ss::after { height: 26%; }
+    .hero { padding: clamp(20px, 4vw, 44px) clamp(16px, 3.5vw, 34px); }
+    .hero h1 { font-size: clamp(1.7rem, 4.4vw, 2.6rem); line-height: 1.18; }
+    @media (max-width: 640px) { .hero { gap: 18px; } .hero p { font-size: .95rem; } .route-strip { padding: 14px; } }
+    .ss-tag { background: #fff; color: #7c2d12; border-color: #fff; box-shadow: 0 3px 10px rgba(0,0,0,.18); }
+    .ss-text { padding: 16px 22px 38px; gap: 10px; }
+    .ss-text h4 { font-size: 1.3rem; }
+    .ss-text ul { gap: 8px; font-size: .95rem; }
+    @media (min-width: 901px) { .ss-text h4 { font-size: 1.5rem; } .ss-text ul { gap: 11px; font-size: 1.05rem; } }
     /* ==================== CSS END ==================== */
   </style>
 </head>
@@ -1019,7 +1085,7 @@
 
       <nav>
         <button class="nav-btn active" data-page="home" onclick="showPage('home')">Home</button>
-        <button class="nav-btn" data-page="products" onclick="showPage('products')">Products</button>
+        <button class="nav-btn" data-page="products" onclick="showPage('products')">All Products</button>
         <button class="nav-btn" data-page="contact" onclick="showPage('contact')">Contact</button>
       </nav>
 
@@ -1062,20 +1128,16 @@
           <span class="hero-tag">🌾 Bihar Ki Mitti Se, Bangalore Ke Ghar Tak</span>
           <h1>Taaza Katarni Chura, Gaya Tilkut & Maska Til Ke Laddoo</h1>
           <p>
-            Bangalore mein rehne wale Biharis ke liye — Bihar ke paramparik pakwaan ab seedha Bihar se aapke ghar tak. Shuddh gud aur til se bane swadisht items ko Cart mein jodein ya abhi Order karein.
+            Bangalore mein rehne wale sabhi logon aur har Bihari ke liye — Bihar ke paramparik pakwaan ab seedha Bihar se aapke ghar tak. Shuddh gud aur til se bane swadisht items ko Cart mein jodein ya abhi Order karein.
           </p>
           <div class="hero-actions">
             <button class="btn-light" onclick="showPage('products')">Explore Food Menu</button>
           </div>
         </div>
-        <div class="hero-card">
-          <h3>Hamari Khaasiyat</h3>
-          <ul>
-            <li>🌾 Shuddh First Katarni Chura</li>
-            <li>🍯 Khasta Style Tilkut</li>
-            <li>🟡 Ghar Jaisa Maska Til Ke Laddoo</li>
-            <li>🎁 Makar Sankranti Pack & Free Delivery</li>
-          </ul>
+        <div class="hero-card ss">
+          <div class="ss-tag">🌾 Imported from Bihar</div>
+          <div class="ss-frame" id="ss-frame"></div>
+          <div class="ss-dots" id="ss-dots"></div>
         </div>
       </div>
 
@@ -1083,7 +1145,7 @@
         <span class="route-city">📍 Bihar</span>
         <span class="route-line"><i></i></span>
         <span class="route-city">Bangalore 🏙️</span>
-        <p><strong>"Bihar Ka Swaad, Bangalore Ke Dwaar!"</strong> — Ghar se door, par ghar ke swaad se door nahi. Isi soch se Bihari Cart bana hai: Bihar ke asli pakwaan seedha Bangalore ke Biharis tak.</p>
+        <p><strong>"Bihar Ka Swaad, Bangalore Ke Dwaar!"</strong> — Ghar se door, par ghar ke swaad se door nahi. Isi soch se Bihari Cart bana hai: Bihar ke asli pakwaan seedha Bangalore ke logon aur Biharis tak.</p>
       </div>
 
       <div class="section-header">
@@ -1147,36 +1209,19 @@
           </p>
           <div class="info-item">
             <strong>Address</strong>
-            <span>Main Market Road, Hilsa, Bihar • Delivery: Bangalore</span>
+            <span id="addr-text">Main Market Road, Hilsa, Bihar • Delivery: Bangalore</span>
           </div>
           <div class="info-item">
             <strong>Email</strong>
-            <span>support@biharicart.example.com</span>
+            <span id="mail-text">support@biharicart.example.com</span>
           </div>
           <div class="info-item">
             <strong>Support Hours</strong>
-            <span>Mon – Sat, 9:00 AM – 7:00 PM IST</span>
+            <span id="hours-text">Mon – Sat, 9:00 AM – 7:00 PM IST</span>
           </div>
+          <a id="mail-btn" class="submit-btn" href="#" style="display:block;text-align:center;text-decoration:none;margin-top:18px">✉️ Get in Touch</a>
         </div>
 
-        <div class="form-card">
-          <h3>Send a Message</h3>
-          <form id="contact-form" style="margin-top: 14px;" onsubmit="handleContactSubmit(event)">
-            <div class="form-group">
-              <label for="contact-name">Your Name</label>
-              <input id="contact-name" type="text" required placeholder="Apna naam likhein" />
-            </div>
-            <div class="form-group">
-              <label for="contact-email">Email Address</label>
-              <input id="contact-email" type="email" required placeholder="you@example.com" />
-            </div>
-            <div class="form-group">
-              <label for="contact-message">Message</label>
-              <textarea id="contact-message" rows="4" required placeholder="Apna sandesh yahan likhein..."></textarea>
-            </div>
-            <button type="submit" class="submit-btn">Send Message</button>
-          </form>
-        </div>
       </div>
     </section>
   </main>
@@ -1433,6 +1478,10 @@
       const best = [local, remote].filter((d) => d && Array.isArray(d.products)).sort((a, b) => (b.updated || 0) - (a.updated || 0))[0];
       products = prepare(best ? best.products : defaultProducts);
       siteSettings = (best && best.settings) || {};
+      homeIds = best && Array.isArray(best.home) ? best.home : undefined;
+      slides = best && Array.isArray(best.slides) && best.slides.length ? best.slides : defaultSlides;
+      const kh = (best && best.khasiyat) || defaultKhasiyat, khItems = (kh.items || []).filter((x) => x && x.trim());
+      if (khItems.length || (kh.title || "").trim()) slides = [...slides, { title: kh.title || "", items: khItems }];
     }
     function syncCart() {
       cart = cart.filter((i) => { const p = products.find((x) => x.id === i.id); return p && isAvail(p); })
@@ -1443,6 +1492,44 @@
       if (currentCategory !== "All" && !cats.includes(currentCategory)) currentCategory = "All";
       document.getElementById("filter-bar").innerHTML = ["All", ...cats].map((c) =>
         `<button class="filter-btn ${c === currentCategory ? "active" : ""}" data-cat="${c}" onclick="filterProducts(this.dataset.cat, this)">${c}</button>`).join("");
+    }
+    // Home slideshow — yahan (ya products.json ke "slides" mein) image, title aur text badal sakte hain
+    const defaultSlides = [{ image: "images/makhana.jpg" }, { image: "images/basmati.jpg" }];
+    const defaultKhasiyat = {"title": "Hamari Khaasiyat", "items": ["🌾 Shuddh First Katarni Chura", "🍯 Khasta Style Tilkut", "🟡 Ghar Jaisa Maska Til Ke Laddoo", "🎁 Makar Sankranti Pack & Free Delivery"]}; // admin panel se badalta hai
+    const OWNER_EMAIL = "support@biharicart.example.com"; // apni email yahan likhein
+    let homeIds;
+    function homeProducts() {
+      if (!Array.isArray(homeIds)) return products.slice(0, 9);
+      return homeIds.map((id) => products.find((p) => p.id === id)).filter(Boolean);
+    }
+    let slides = defaultSlides, ssIdx = 0, ssTimer = null, ssList = [];
+    function renderSlides() {
+      ssList = slides.map((s) => ({ image: s.image ? cleanTxt(s.image) : "", title: cleanTxt(s.title), text: cleanTxt(s.text), items: (s.items || []).map(cleanTxt) }));
+      const many = ssList.length > 1;
+      document.getElementById("ss-frame").innerHTML = ssList.map((s, i) => s.image
+        ? `<img src="${s.image}" alt="${s.title || "Bihari Cart"}" class="ss-s ${i === 0 ? "on" : ""}" onerror="this.style.visibility='hidden'">`
+        : `<div class="ss-s ss-text ${i === 0 ? "on" : ""}"><h4>${s.title}</h4>${s.items.length ? `<ul>${s.items.map((t, k) => `<li style="--i:${k}">${t}</li>`).join("")}</ul>` : ""}</div>`).join("")
+        + (many ? `<button class="ss-nav ss-prev" aria-label="Previous" onclick="goSlide(ssIdx - 1, true)"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button class="ss-nav ss-next" aria-label="Next" onclick="goSlide(ssIdx + 1, true)"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>` : "");
+      document.getElementById("ss-dots").innerHTML = many ? ssList.map((s, i) => `<button aria-label="Slide ${i + 1}" onclick="goSlide(${i}, true)"></button>`).join("") : "";
+      ssIdx = 0; goSlide(0);
+      const f = document.getElementById("ss-frame"); let x0 = null;
+      f.onpointerdown = (e) => { x0 = e.clientX; };
+      f.onpointerup = (e) => { if (x0 != null && Math.abs(e.clientX - x0) > 40) goSlide(ssIdx + (e.clientX < x0 ? 1 : -1), true); x0 = null; };
+      const card = f.parentElement; card.onmouseenter = () => clearInterval(ssTimer); card.onmouseleave = startSlides;
+      startSlides();
+    }
+    function startSlides() {
+      clearInterval(ssTimer);
+      const a = document.querySelector("#ss-dots button.on");
+      if (a) { a.classList.remove("on"); void a.offsetWidth; a.classList.add("on"); }
+      if (ssList.length > 1) ssTimer = setInterval(() => goSlide(ssIdx + 1), 4000);
+    }
+    function goSlide(i, user) {
+      const n = ssList.length; if (!n) return;
+      ssIdx = (i + n) % n;
+      document.querySelectorAll("#ss-frame .ss-s").forEach((im, k) => im.classList.toggle("on", k === ssIdx));
+      document.querySelectorAll("#ss-dots button").forEach((b, k) => b.classList.toggle("on", k === ssIdx));
+      if (user) startSlides();
     }
     const waNumber = () => String(siteSettings.whatsapp || WHATSAPP_NUMBER).replace(/\D/g, "");
 
@@ -1553,7 +1640,7 @@
         p.category.toLowerCase().includes(searchQuery) ||
         p.desc.toLowerCase().includes(searchQuery);
 
-      const featuredList = products.filter(matchesSearch).slice(0, 8);
+      const featuredList = homeProducts().filter(matchesSearch);
       featuredGrid.innerHTML = featuredList.length
         ? featuredList.map(createProductCard).join("")
         : `<div class="empty-state">Koi matching item nahi mila. Search clear karke dekhein.</div>`;
@@ -1743,13 +1830,6 @@
       }
     }
 
-    function handleContactSubmit(e) {
-      e.preventDefault();
-      const name = document.getElementById("contact-name").value.trim();
-      showToast(`Dhanyavaad ${name}! Bihari Cart ko aapka message mil gaya.`);
-      e.target.reset();
-    }
-
     document.addEventListener("keydown", (e) => {
       if (e.key !== "Escape") return;
       closeOrderModal();
@@ -1759,6 +1839,12 @@
     // Initial Render
     loadProducts().then(() => {
       syncCart();
+      renderSlides();
+      const mail = siteSettings.email || OWNER_EMAIL;
+      document.getElementById("mail-btn").href = `mailto:${mail}?subject=${encodeURIComponent("Enquiry — Bihari Cart")}`;
+      document.getElementById("mail-text").textContent = mail;
+      if (siteSettings.address) document.getElementById("addr-text").textContent = siteSettings.address;
+      if (siteSettings.hours) document.getElementById("hours-text").textContent = siteSettings.hours;
       renderFilters();
       renderProducts();
       updateCartUI();
