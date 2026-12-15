@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://bihari-cart.netlify.app/sitemap.xml
